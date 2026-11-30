@@ -57,6 +57,24 @@ export default function Carrito() {
     setTarjeta({ ...tarjeta, expiracion: val });
   };
 
+  const validarFechaTarjeta = (exp) => {
+    if (!/^\d{2}\/\d{2}$/.test(exp)) return false;
+    const [mesStr, anioStr] = exp.split('/');
+    const mes = parseInt(mesStr, 10);
+    const anio = 2000 + parseInt(anioStr, 10);
+
+    if (mes < 1 || mes > 12) return false;
+
+    const hoy = new Date();
+    const anioActual = hoy.getFullYear();
+    const mesActual = hoy.getMonth() + 1;
+
+    if (anio < anioActual) return false;
+    if (anio === anioActual && mes < mesActual) return false;
+
+    return true;
+  };
+
   const handlePagar = async (e) => {
     e.preventDefault();
     if (!user) return alert('Debes iniciar sesión para realizar un pedido');
@@ -64,13 +82,16 @@ export default function Carrito() {
     if (form.metodoPago !== 'TARJETA') return alert('Selecciona Tarjeta Débito / Crédito');
 
     const numLimpio = tarjeta.numero.replace(/\s/g, '');
-    if (numLimpio.length < 16 || !tarjeta.titular.trim() || tarjeta.expiracion.length < 5 || tarjeta.cvv.length < 3) {
+    if (numLimpio.length < 16 || !tarjeta.titular.trim() || tarjeta.cvv.length < 3) {
       return alert('Por favor completa todos los datos de la tarjeta correctamente.');
+    }
+
+    if (!validarFechaTarjeta(tarjeta.expiracion)) {
+      return alert('Fecha de vencimiento inválida o tarjeta vencida (usa formato MM/AA vigente).');
     }
 
     setLoading(true);
     try {
-      // Obtener restaurantes para asociar el nombre correspondiente a cada producto
       const restaurantes = await api.getRestaurantes();
 
       // 1. Crear Dirección
@@ -172,7 +193,6 @@ export default function Carrito() {
             <input type="text" placeholder="Comuna" value={form.comuna} onChange={(e) => setForm({ ...form, comuna: e.target.value })} required />
             <input type="text" placeholder="Referencia (depto, timbre, etc.)" value={form.referencia} onChange={(e) => setForm({ ...form, referencia: e.target.value })} />
 
-            {/* Solo Tarjeta Débito / Crédito */}
             <select
               value={form.metodoPago}
               onChange={(e) => setForm({ ...form, metodoPago: e.target.value })}

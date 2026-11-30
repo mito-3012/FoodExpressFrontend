@@ -35,10 +35,13 @@ export const api = {
   crearCategoria: (data) => apiFetch('/categorias', { method: 'POST', body: JSON.stringify(data) }),
   getRestaurantes: () => apiFetch('/restaurantes'),
   crearRestaurante: (data) => apiFetch('/restaurantes', { method: 'POST', body: JSON.stringify(data) }),
+  actualizarRestaurante: (id, data) => apiFetch(`/restaurantes/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  eliminarRestaurante: (id) => apiFetch(`/restaurantes/${id}`, { method: 'DELETE' }),
 
   // Usuarios y Direcciones
   getUsuarios: () => apiFetch('/usuarios'),
   crearUsuario: (data) => apiFetch('/usuarios', { method: 'POST', body: JSON.stringify(data) }),
+  actualizarUsuario: (id, data) => apiFetch(`/usuarios/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   eliminarUsuario: (id) => apiFetch(`/usuarios/${id}`, { method: 'DELETE' }),
   getDirecciones: () => apiFetch('/direcciones'),
   crearDireccion: (data) => apiFetch('/direcciones', { method: 'POST', body: JSON.stringify(data) }),
