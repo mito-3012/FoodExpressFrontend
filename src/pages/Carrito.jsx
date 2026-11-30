@@ -70,7 +70,10 @@ export default function Carrito() {
 
     setLoading(true);
     try {
-      // 1. Crear Dirección usando api.crearDireccion
+      // Obtener restaurantes para asociar el nombre correspondiente a cada producto
+      const restaurantes = await api.getRestaurantes();
+
+      // 1. Crear Dirección
       const dirRes = await api.crearDireccion({
         idUsuario: user.idUsuario,
         calle: form.calle,
@@ -79,7 +82,7 @@ export default function Carrito() {
         referencia: form.referencia
       });
 
-      // 2. Crear Pedido usando api.crearPedido
+      // 2. Crear Pedido
       const pedRes = await api.crearPedido({
         idUsuario: user.idUsuario,
         idDireccion: dirRes.idDireccion,
@@ -87,18 +90,22 @@ export default function Carrito() {
         total: total
       });
 
-      // 3. Crear Detalles del Pedido usando api.crearDetallePedido
+      // 3. Crear Detalles del Pedido incluyendo el nombre del restaurante
       for (const item of cart) {
+        const rest = (restaurantes || []).find((r) => r.idRestaurante === item.idRestaurante);
+        const nombreRest = rest ? rest.nombre : 'FoodExpress Kitchen';
+
         await api.crearDetallePedido({
           idPedido: pedRes.idPedido,
           idProducto: item.idProducto,
           cantidad: item.cantidad,
           precioUnitario: item.precio,
-          subtotal: item.precio * item.cantidad
+          subtotal: item.precio * item.cantidad,
+          nombreRestaurante: nombreRest
         });
       }
 
-      // 4. Registrar Pago con Tarjeta usando api.crearPago
+      // 4. Registrar Pago con Tarjeta
       await api.crearPago({
         idPedido: pedRes.idPedido,
         metodo: 'TARJETA',
