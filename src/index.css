@@ -23,3 +23,167 @@
 .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
 .modal-card { background: #fff; border-radius: 20px; max-width: 520px; width: 100%; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
 .modal-card > img { width: 100%; height: 230px; object-fit: cover; }
+
+/* --- ESTILOS PARA EL PAGO Y SIMULACIÓN DE TARJETA --- */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 30px #35200b0c;
+}
+
+.btn-primary {
+  background: #e85d2a;
+  color: #ffffff;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: #6c625b;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 9px;
+}
+
+.checkout-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.checkout-form-card {
+  flex: 1 1 550px;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.checkout-grid input,
+.checkout-grid select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+.card-simulation-panel {
+  flex: 1 1 360px;
+  max-width: 420px;
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.credit-card-mockup {
+  border-radius: 14px;
+  padding: 1.4rem;
+  color: #ffffff;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 10px 20px rgba(36, 24, 12, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 190px;
+  transition: background 0.3s ease;
+}
+
+.credit-theme {
+  background: linear-gradient(135deg, #29231f 0%, #161311 100%);
+}
+
+.debit-theme {
+  background: linear-gradient(135deg, #e85d2a 0%, #b5471c 100%);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-chip {
+  width: 42px;
+  height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ffd54f, #ffb300);
+  display: inline-block;
+}
+
+.card-type-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.card-number-display {
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  font-family: monospace;
+  margin: 1.2rem 0;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.card-bottom small {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.75;
+  margin-bottom: 2px;
+}
+
+.card-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-inputs input,
+.card-inputs select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  width: 100%;
+  background: #fff;
+}
+
+@media (max-width: 650px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-simulation-panel {
+    max-width: 100%;
+  }
+}

@@ -6,13 +6,15 @@ export default function Pedidos() {
   const { user } = useShop();
   const [pedidos, setPedidos] = useState([]);
   const [usuarios, setUsuarios] = useState([]);
+  const [pagos, setPagos] = useState([]);
   const [error, setError] = useState('');
 
   const loadData = () => {
-    Promise.all([api.getPedidos(), api.getUsuarios()])
-      .then(([peds, users]) => {
+    Promise.all([api.getPedidos(), api.getUsuarios(), api.getPagos()])
+      .then(([peds, users, pags]) => {
         setPedidos(peds || []);
         setUsuarios(users || []);
+        setPagos(pags || []);
       })
       .catch(() => setError('No se pudo conectar con el backend.'));
   };
@@ -24,6 +26,14 @@ export default function Pedidos() {
   const getUserName = (idUsuario) => {
     const u = usuarios.find((x) => x.idUsuario === idUsuario);
     return u ? `${u.nombre} ${u.apellido} (${u.correo})` : `Usuario #${idUsuario}`;
+  };
+
+  const getPagoInfo = (idPedido) => {
+    const pago = pagos.find((x) => x.idPedido === idPedido);
+    if (!pago) return 'Pago con Tarjeta';
+    const tipo = pago.tipoTarjeta ? `(${pago.tipoTarjeta})` : '';
+    const digitos = pago.ultimosDigitos ? `•••• ${pago.ultimosDigitos}` : '';
+    return `Tarjeta ${tipo} ${digitos} - ${pago.estado}`;
   };
 
   const cambiarEstado = async (pedido, nuevoEstado) => {
@@ -56,6 +66,9 @@ export default function Pedidos() {
                 <b>Pedido #{p.idPedido}</b> — Total: ${Number(p.total).toLocaleString('es-CL')}
                 <small style={{ display: 'block', color: '#7a7269' }}>
                   Cliente: {getUserName(p.idUsuario)} | Fecha: {p.fechaPedido ? new Date(p.fechaPedido).toLocaleString('es-CL') : 'Reciente'}
+                </small>
+                <small style={{ display: 'block', color: '#1b6b3a', fontWeight: 600, marginTop: 2 }}>
+                  Pago: {getPagoInfo(p.idPedido)}
                 </small>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
