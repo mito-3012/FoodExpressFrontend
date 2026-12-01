@@ -146,19 +146,7 @@ export default function Auth() {
             </button>
           </form>
 
-          <div style={{ marginTop: 18, paddingTop: 14, borderTop: '1px solid #eee' }}>
-            <small style={{ color: '#7a7269', display: 'block', marginBottom: 8 }}>
-              Accesos rápidos de prueba (precargados en H2):
-            </small>
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <button type="button" className="chip" onClick={() => quickLogin('cliente@foodexpress.cl', 'cliente123')}>
-                Entrar como Cliente
-              </button>
-              <button type="button" className="chip" onClick={() => quickLogin('admin@foodexpress.cl', 'admin123')}>
-                Entrar como Administrador
-              </button>
-            </div>
-          </div>
+          
         </div>
       ) : (
         <form className="mini-card" style={{ padding: 24 }} onSubmit={handleRegister}>

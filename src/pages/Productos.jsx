@@ -97,6 +97,11 @@ export default function Productos() {
               <img
                 src={p.imagen || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800'}
                 alt={p.nombre}
+                className="product-img"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800';
+                }}
               />
               <div className="product-info">
                 <small style={{ color: '#e85d2a', fontWeight: 700, display: 'block', marginBottom: 4 }}>

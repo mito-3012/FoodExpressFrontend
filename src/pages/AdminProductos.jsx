@@ -278,13 +278,17 @@ export default function AdminProductos() {
   const handleSubmitProd = async (e) => {
     e.preventDefault();
     if (!selectedRestId) return alert('Selecciona primero un local.');
-
+    const urlImagen = formProd.imagen.trim();
+    if (urlImagen && !/^https?:\/\//i.test(urlImagen)) {
+      return alert('La URL de la imagen debe comenzar con http:// o https://');
+    }
     try {
       const payload = {
         nombre: formProd.nombre,
         descripcion: formProd.descripcion,
         precio: Number(formProd.precio),
-        imagen: formProd.imagen || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800',
+        imagen: urlImagen || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800',
+
         disponible: true,
         idCategoria: Number(formProd.idCategoria || (categorias[0]?.idCategoria ?? 1)),
         idRestaurante: Number(selectedRestId)
@@ -856,6 +860,16 @@ export default function AdminProductos() {
                     value={formProd.imagen}
                     onChange={(e) => setFormProd({ ...formProd, imagen: e.target.value })}
                   />
+                  {formProd.imagen.trim() && (
+                    <img
+                      src={formProd.imagen.trim()}
+                      alt="Vista previa"
+                      className="preview-img"
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                      onLoad={(e) => { e.currentTarget.style.display = 'block'; }}
+                    />
+                  )}
+
                   <select
                     value={formProd.idCategoria}
                     onChange={(e) => setFormProd({ ...formProd, idCategoria: e.target.value })}
