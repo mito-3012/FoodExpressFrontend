@@ -194,11 +194,12 @@ export default function AdminProductos() {
     e.preventDefault();
     try {
       const payload = {
-        nombre: formRest.nombre,
-        descripcion: formRest.descripcion,
-        direccion: formRest.direccion,
-        telefono: formRest.telefono,
-        imagen: formRest.imagen || 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800',
+        nombre: formRest.nombre.trim(),
+        descripcion: formRest.descripcion.trim(),
+        direccion: formRest.direccion.trim(),
+        telefono: formRest.telefono.trim(),
+        imagen: formRest.imagen.trim() || 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800',
+
         estado: formRest.estado
       };
 
@@ -292,7 +293,7 @@ export default function AdminProductos() {
       let saved;
       if (editId) {
         saved = await api.actualizarProducto(editId, { ...payload, idProducto: editId });
-        setMsg('Producto actualizado correctamente.');
+        setMsg('Producto guardado');
       } else {
         saved = await api.crearProducto(payload);
         if (formProd.ingredientesTexto.trim()) {
@@ -305,7 +306,7 @@ export default function AdminProductos() {
             });
           }
         }
-        setMsg('Producto creado en el local.');
+        setMsg('Producto guardado');
       }
       setEditId(null);
       setFormProd({ nombre: '', descripcion: '', precio: '', imagen: '', idCategoria: '', ingredientesTexto: '' });
@@ -341,8 +342,11 @@ export default function AdminProductos() {
   const handleCrearCat = async (e) => {
     e.preventDefault();
     try {
-      await api.crearCategoria(nuevaCat);
-      setNuevaCat({ nombre: '', descripcion: '', imagen: '' });
+      await api.crearCategoria({
+        nombre: nuevaCat.nombre.trim(),
+        descripcion: nuevaCat.descripcion.trim(),
+        imagen: nuevaCat.imagen.trim() || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600'
+      });
       setMsg('Categoría creada.');
       loadAll();
     } catch {
@@ -706,12 +710,15 @@ export default function AdminProductos() {
                 placeholder="Teléfono (ej: +56223456789)"
                 value={formRest.telefono}
                 onChange={(e) => setFormRest({ ...formRest, telefono: e.target.value })}
+                required
               />
               <input
                 type="text"
                 placeholder="Descripción del local"
                 value={formRest.descripcion}
                 onChange={(e) => setFormRest({ ...formRest, descripcion: e.target.value })}
+                required
+
               />
               <input
                 type="text"
@@ -936,7 +943,15 @@ export default function AdminProductos() {
                 placeholder="Descripción"
                 value={nuevaCat.descripcion}
                 onChange={(e) => setNuevaCat({ ...nuevaCat, descripcion: e.target.value })}
+                required
               />
+              <input
+                type="text"
+                placeholder="URL de imagen de la categoría (https://...)"
+                value={nuevaCat.imagen}
+                onChange={(e) => setNuevaCat({ ...nuevaCat, imagen: e.target.value })}
+              />
+
               <button type="submit">Agregar Categoría</button>
             </form>
           </div>
