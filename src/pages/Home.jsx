@@ -18,9 +18,10 @@ export default function Home() {
             Ver menú
           </Link>
           {!user && (
-            <Link className="btn-outline" style={{ padding: '12px 20px', fontSize: 16 }} to="/acceso">
-              Crear usuario / Iniciar sesión
-            </Link>
+              <Link className="btn-outline" style={{ padding: '12px 20px', fontSize: 16 }} to="/auth">
+                Ingresar
+              </Link>
+
           )}
         </div>
       </div>
