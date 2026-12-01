@@ -50,7 +50,7 @@ function AppContent() {
               </button>
             </>
           ) : (
-            <Link to="/auth" className="nav-cta">Iniciar Sesión</Link>
+              <Link to="/auth" className="nav-cta">Ingresar</Link>
           )}
         </nav>
       </header>
