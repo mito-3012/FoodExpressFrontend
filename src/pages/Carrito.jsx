@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useShop } from '../context/ShopContext';
+import { useShop, MAX_POR_PRODUCTO } from '../context/ShopContext';
 import { api } from '../services/api';
 import { useNavigate } from 'react-router-dom';
 
@@ -79,6 +79,10 @@ export default function Carrito() {
     e.preventDefault();
     if (!user) return alert('Debes iniciar sesión para realizar un pedido');
     if (cart.length === 0) return alert('El carrito está vacío');
+    if (cart.some((item) => item.cantidad > MAX_POR_PRODUCTO)) {
+      return alert(`Máximo ${MAX_POR_PRODUCTO} unidades por producto. Ajusta las cantidades del carrito.`);
+    }
+
     if (form.metodoPago !== 'TARJETA') return alert('Selecciona Tarjeta Débito / Crédito');
 
     const numLimpio = tarjeta.numero.replace(/\s/g, '');
@@ -171,7 +175,19 @@ export default function Carrito() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <button type="button" className="btn-outline" onClick={() => updateQuantity(item.idProducto, item.cantidad - 1)}>-</button>
               <span>{item.cantidad}</span>
-              <button type="button" className="btn-outline" onClick={() => updateQuantity(item.idProducto, item.cantidad + 1)}>+</button>
+              <button
+                  type="button"
+                  className="btn-outline"
+                  disabled={item.cantidad >= MAX_POR_PRODUCTO}
+                  title={item.cantidad >= MAX_POR_PRODUCTO ? `Máximo ${MAX_POR_PRODUCTO} por producto` : ''}
+                  onClick={() => updateQuantity(item.idProducto, item.cantidad + 1)}
+              >
+                +
+              </button>
+              {item.cantidad >= MAX_POR_PRODUCTO && (
+                  <small style={{ color: '#99401f', fontWeight: 600 }}>Máx. {MAX_POR_PRODUCTO}</small>
+              )}
+
               <button type="button" className="btn-danger" onClick={() => removeFromCart(item.idProducto)}>Eliminar</button>
             </div>
           </div>
