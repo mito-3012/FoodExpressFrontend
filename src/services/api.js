@@ -46,6 +46,15 @@ export const api = {
   getDirecciones: () => apiFetch('/direcciones'),
   crearDireccion: (data) => apiFetch('/direcciones', { method: 'POST', body: JSON.stringify(data) }),
 
+  // Carritos y Detalle Carritos (H2)
+  getCarritos: () => apiFetch('/carritos'),
+  crearCarrito: (data) => apiFetch('/carritos', { method: 'POST', body: JSON.stringify(data) }),
+  eliminarCarrito: (id) => apiFetch(`/carritos/${id}`, { method: 'DELETE' }),
+  getDetalleCarritos: () => apiFetch('/detalle-carritos'),
+  crearDetalleCarrito: (data) => apiFetch('/detalle-carritos', { method: 'POST', body: JSON.stringify(data) }),
+  actualizarDetalleCarrito: (id, data) => apiFetch(`/detalle-carritos/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  eliminarDetalleCarrito: (id) => apiFetch(`/detalle-carritos/${id}`, { method: 'DELETE' }),
+
   // Pedidos, Detalles y Pagos
   getPedidos: () => apiFetch('/pedidos'),
   crearPedido: (data) => apiFetch('/pedidos', { method: 'POST', body: JSON.stringify(data) }),
